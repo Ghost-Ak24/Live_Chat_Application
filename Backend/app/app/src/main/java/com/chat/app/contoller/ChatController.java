@@ -4,10 +4,11 @@ package com.chat.app.contoller;
 import com.chat.app.model.ChatMessage;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@Controller
 
 public class ChatController {
 
@@ -17,11 +18,11 @@ public class ChatController {
     @SendTo("/topic/messages")
     public ChatMessage sendMessage (ChatMessage message)
     {
-        return message; //this is returned to sendto() functiob
-    }
+        if(message.getContent() == null ||
+                message.getContent().trim().isEmpty()) {
+            return null;
+        }
 
-    @GetMapping
-    public String chat() {
-        return "chat";
+        return message; //this is returned to sendto() function
     }
 }

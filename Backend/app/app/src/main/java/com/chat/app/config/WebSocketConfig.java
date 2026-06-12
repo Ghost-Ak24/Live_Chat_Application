@@ -16,8 +16,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public void registerStompEndpoints(StompEndpointRegistry registry)
     {
         registry.addEndpoint("/chat").
-                setAllowedOrigins("https://localhost:8080")
-                .withSockJS();    //sockjs for fallball if websocket is not supported just a campatability
+                setAllowedOrigins("*");
+                    //sockjs for fallball if websocket is not supported just a campatability
     }
 
     @Override
