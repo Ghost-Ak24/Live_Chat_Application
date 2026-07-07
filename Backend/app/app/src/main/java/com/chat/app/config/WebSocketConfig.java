@@ -15,11 +15,16 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry)
     {
-        registry.addEndpoint("/chat").
-                setAllowedOrigins("*");
+        registry.addEndpoint("/chat")
+                .setAllowedOriginPatterns("http://localhost:5173");
                     //sockjs for fallball if websocket is not supported just a campatability
     }
+    /*STOMP tells both sides
+       It provides a messaging structure and tells
 
+    where the message should go
+    who should receive it
+    what type of message it is*/
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry) {
 

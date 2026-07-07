@@ -2,28 +2,61 @@ import { Client } from "@stomp/stompjs";
 
 let stompClient = null;
 
-export const connectWebSocket = (onMessageReceived) => {
-  stompClient = new Client({
-    brokerURL: "ws://localhost:8080/chat",
-    reconnectDelay: 5000,
-  });
+export const connectWebSocket = (roomName, onMessageReceived) => {
 
-  stompClient.onConnect = () => {
-    console.log("Connected!");
+    stompClient = new Client({
 
-    stompClient.subscribe("/topic/messages", (message) => {
-      onMessageReceived(JSON.parse(message.body));
+        brokerURL: "ws://localhost:8080/chat",
+
+        reconnectDelay: 5000,
+
+        onConnect: () => {
+
+            console.log("Connected");
+
+            stompClient.subscribe(
+                `/topic/room/${roomName}`,
+                (message) => {
+                    onMessageReceived(
+                        JSON.parse(message.body)
+                    );
+                }
+            );
+
+        },
+
+        onStompError: (frame) => {
+            console.error(frame);
+        }
+
     });
-  };
 
-  stompClient.activate();
+    stompClient.activate();
+
 };
 
 export const sendMessage = (message) => {
-  if (stompClient?.connected) {
-    stompClient.publish({
-      destination: "/app/sendMessage",
-      body: JSON.stringify(message),
-    });
-  }
+
+    if(stompClient && stompClient.connected){
+
+        stompClient.publish({
+
+            destination:"/app/sendMessage",
+
+            body:JSON.stringify(message)
+
+        });
+
+    }
+
+};
+
+export const disconnectWebSocket = ()=>{
+
+    if(stompClient){
+
+        stompClient.deactivate();
+
+    }
+
 };

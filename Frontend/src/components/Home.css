@@ -1,0 +1,240 @@
+.home{
+
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding-top: 10%;
+
+}
+
+.card{
+
+    width:430px;
+
+
+    padding:70px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:22px;
+
+    border:1px solid rgba(255,255,255,.18);
+
+    color:white;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.35);
+
+}
+
+.card h1{
+
+    font-size:40px;
+
+    text-align:center;
+
+    margin-bottom:10px;
+
+}
+
+.card p{
+
+    text-align:center;
+
+    color:#ddd;
+
+    margin-bottom:35px;
+
+}
+
+.main-btn{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-weight:600;
+
+}
+
+.create{
+
+    background:linear-gradient(135deg,#4F46E5,#2563EB);
+
+    color:white;
+
+}
+
+.create:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.join{
+
+    background:white;
+
+    color:#333;
+
+}
+
+.join:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.divider{
+
+    margin:28px 0;
+
+    text-align:center;
+
+    color:#ddd;
+
+    position:relative;
+
+}
+
+.divider::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:50%;
+
+    width:42%;
+
+    height:1px;
+
+    background:#999;
+
+}
+
+.divider::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:0;
+
+    top:50%;
+
+    width:42%;
+
+    height:1px;
+
+    background:#999;
+
+}
+
+.form-container{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.input-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.input-group label{
+
+    font-size:15px;
+
+    font-weight:600;
+
+}
+
+.input-group input{
+
+    padding:14px;
+
+    border-radius:10px;
+
+    border:none;
+
+    outline:none;
+
+    font-size:15px;
+
+}
+
+.join-btn{
+
+    margin-top:10px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#22C55E;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.join-btn:hover{
+
+    background:#16A34A;
+
+}
+
+.back-btn{
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#EF4444;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.back-btn:hover{
+
+    background:#DC2626;
+
+}

@@ -1,10 +1,19 @@
+import { useState } from "react";
+import Home from "./components/Home";
 import Chat from "./components/Chat";
 
 function App() {
+
+  const [isJoined, setIsJoined] = useState(false);
+
   return (
-    <div className="app">
-      <Chat />
-    </div>
+    <>
+      {
+        isJoined
+          ? <Chat />
+          : <Home setIsJoined={setIsJoined} />
+      }
+    </>
   );
 }
 

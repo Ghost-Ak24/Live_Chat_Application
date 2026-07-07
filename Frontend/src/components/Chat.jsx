@@ -1,54 +1,136 @@
-import { useEffect, useState } from "react";
-import { connectWebSocket, sendMessage } from "../services/websocket";
+import { useContext, useEffect, useState } from "react";
+import { RoomContext } from "../context/RoomContext";
+import {
+  connectWebSocket,
+  sendMessage,
+  disconnectWebSocket,
+} from "../services/websocket";
+
 import "./Chat.css";
 
-export default function Chat() {
+const Chat = () => {
+  const { roomName, username } = useContext(RoomContext);
+
+  const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
-  const [sender, setSender] = useState("");
-  const [content, setContent] = useState("");
 
   useEffect(() => {
-    connectWebSocket((message) => {
-      setMessages((prev) => [...prev, message]);
+    connectWebSocket(roomName, (msg) => {
+      setMessages((prev) => [...prev, msg]);
     });
+
+    return () => disconnectWebSocket();
   }, []);
 
   const handleSend = () => {
-    if (!sender.trim() || !content.trim()) return;
+    if (!message.trim()) return;
 
-    sendMessage({ sender, content });
-    setContent("");
+    sendMessage({
+      roomName,
+      sender: username,
+      content: message,
+    });
+
+    setMessage("");
   };
 
   return (
-    <div className="chat-container">
-      <h1>💬 Real-Time Chat</h1>
+    <div className="chat-page">
 
-      <input
-        className="name-input"
-        placeholder="Enter your name"
-        value={sender}
-        onChange={(e) => setSender(e.target.value)}
-      />
+      <div className="chat-card">
 
-      <div className="messages">
-        {messages.map((msg, index) => (
-          <div className="message-card" key={index}>
-            <div className="sender">{msg.sender}</div>
-            <div>{msg.content}</div>
+        <div className="chat-header">
+
+          <div>
+
+            <h2>{roomName}</h2>
+
+            <span>Live Room</span>
+
           </div>
-        ))}
+
+          <div className="profile">
+
+            👤 {username}
+
+          </div>
+
+        </div>
+
+        <div className="messages">
+
+          {messages.length === 0 ? (
+
+            <div className="empty-chat">
+
+              <h2>💬</h2>
+
+              <p>No messages yet.</p>
+
+            </div>
+
+          ) : (
+
+            messages.map((msg, index) => (
+
+              <div
+                key={index}
+                className={`message-row ${
+                  msg.sender === username ? "own" : "other"
+                }`}
+              >
+
+                <div className="message-box">
+
+                  {msg.sender !== username && (
+
+                    <div className="sender">
+
+                      {msg.sender}
+
+                    </div>
+
+                  )}
+
+                  <div className="content">
+
+                    {msg.content}
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            ))
+
+          )}
+
+        </div>
+
+        <div className="chat-input">
+
+          <input
+            value={message}
+            placeholder="Type your message..."
+            onChange={(e) => setMessage(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleSend();
+            }}
+          />
+
+          <button onClick={handleSend}>
+
+            ➤
+
+          </button>
+
+        </div>
+
       </div>
 
-      <div className="chat-input">
-        <input
-          placeholder="Type a message..."
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && handleSend()}
-        />
-        <button onClick={handleSend}>Send</button>
-      </div>
     </div>
   );
-}
+};
+
+export default Chat;
